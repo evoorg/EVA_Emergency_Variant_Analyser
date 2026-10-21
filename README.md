@@ -156,5 +156,4 @@ You can also cite the software repository directly via the **"Cite this reposito
 |---|---|---|
 | Simone Paesano | University of Naples Federico II | simone.paesano@unina.it or simone.paesano20@gmail.com |
 | Andrea Burattin | Technical University of Denmark (DTU) | andbur@dtu.dk |
-| Maria Gabriella Grassia | University of Naples Federico II | 
-mariagabriella.grassia@unina.it |
+| Maria Gabriella Grassia | University of Naples Federico II | mariagabriella.grassia@unina.it |
