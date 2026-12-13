@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. A paper reference will be added once published."
+title: "E.V.A. (Emergency Variant Analyser)"
+type: software
+authors:
+  - family-names: Paesano
+    given-names: Simone
+    affiliation: "University of Naples Federico II"
+  - family-names: Burattin
+    given-names: Andrea
+    affiliation: "Technical University of Denmark (DTU)"
+  - family-names: Grassia
+    given-names: Maria Gabriella
+    affiliation: "University of Naples Federico II"
+repository-code: "https://github.com/evoorg/EVA_Emergency_Variant_Analyser"
+license: Apache-2.0
+date-released: "2026-12-13"
+keywords:
+  - process mining
+  - emergency department
+  - clinical decision support
+  - natural language processing

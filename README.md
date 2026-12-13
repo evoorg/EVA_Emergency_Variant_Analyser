@@ -1,10 +1,10 @@
-# E.V.A. — Emergency Variant Analyzer & Forecaster
+# E.V.A. — Emergency Variant Analyser
 
-> **Official code repository** for the paper:
+> **Official code repository** for the paper *(in preparation, to be submitted to PLOS ONE)*:
 > *"A Decision Support System based on Process Mining and Bag-of-Activities for Emergency Department Overcrowding"*
 > Simone Paesano, Andrea Burattin, Maria Gabriella Grassia — 2026
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-FF4B4B)](https://streamlit.io/)
 
@@ -28,12 +28,13 @@ Given a patient's free-text anamnesis (in Italian) and triage parameters (severi
 ## Repository structure
 
 ```
-eva-er-process-mining/
-├── clt.py               # Streamlit dashboard (presentation layer)
-├── logica.py            # Core algorithms: NLP, ML, process mining, graph rendering
+EVA_Emergency_Variant_Analyser/
+├── EVA.py               # Streamlit dashboard (presentation layer)
+├── back_end_eva.py      # Core algorithms: NLP, ML, process mining, graph rendering
+├── log_example.csv      # Example event log (see "Data" below)
 ├── requirements.txt     # Python dependencies
 ├── CITATION.cff         # Machine-readable citation metadata
-├── LICENSE              # GNU AGPL v3.0 full text
+├── LICENSE              # Apache License 2.0
 └── README.md
 ```
 
@@ -61,11 +62,7 @@ nltk.download('stopwords')
 
 ### Data
 
-The dashboard expects a CSV event log. Update the path in `clt.py`:
-
-```python
-path = r"path/to/your/log.csv"
-```
+The dashboard loads `log_example.csv`, which sits next to `EVA.py`, so it runs out of the box. **`log_example.csv` is a synthetic, simulated dataset created for demonstration purposes: it contains no real patient data.** To use your own event log, replace that file (or edit the path in `load_app_data()` in `EVA.py`) with a CSV that has the columns below.
 
 Required columns:
 
@@ -109,44 +106,15 @@ Only variants covering the **top 85% of cumulative case frequency** are retained
 
 ---
 
-## License & Commercial Use
+## License
 
-### Open-source license (GNU AGPL v3.0)
-
-This software is released as open-source under the **GNU Affero General Public License v3.0** to ensure full **academic reproducibility**: reviewers and researchers are free to inspect, run, and modify the code.
-
-The AGPL v3.0 requires that any software that incorporates or is derived from E.V.A., including services deployed over a network, must be distributed under the same license with its **full source code made publicly available**.
-
-A copy of the full license text is in the [`LICENSE`](./LICENSE) file and at [gnu.org/licenses/agpl-3.0](https://www.gnu.org/licenses/agpl-3.0).
-
-### Commercial license
-
-If you wish to use E.V.A. in a **proprietary, closed-source, or commercial product** — or deploy it as a networked service — without complying with the AGPL v3.0 copyleft obligations, a separate commercial license is available.
-
-To inquire, contact the copyright holder:
-
-**Simone Paesano**
-University of Naples Federico II
-- Institutional: simone.paesano@unina.it
-- Personal: simone.paesano20@gmail.com
+Released under the **Apache License 2.0**. See [`LICENSE`](./LICENSE) for the full text.
 
 ---
 
 ## Citation
 
-If you use this software or build upon the methodology, please cite the associated paper:
-
-```bibtex
-@article{paesano2026eva,
-  title   = {A Decision Support System based on Process Mining and Bag-of-Activities for Emergency Department Overcrowding},
-  author  = {Paesano, Simone and Burattin, Andrea and Grassia, Maria Gabriella},
-  journal = {[JOURNAL / CONFERENCE NAME]},
-  year    = {2026},
-  doi     = {[DOI ONCE ASSIGNED]}
-}
-```
-
-You can also cite the software repository directly via the **"Cite this repository"** button on GitHub (powered by [`CITATION.cff`](./CITATION.cff)).
+The associated paper is in preparation and will be submitted to **PLOS ONE**. Until it is published, please cite the software repository using the **"Cite this repository"** button on GitHub (powered by [`CITATION.cff`](./CITATION.cff)). This section will be updated with the full reference and DOI once available.
 
 ---
 
