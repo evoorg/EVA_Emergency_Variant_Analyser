@@ -17,6 +17,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import os
 import pandas as pd
 import numpy as np
 import re
@@ -143,8 +144,8 @@ def train_variant_model(df_log):
     case_variant_map = df_subset[['Case ID', 'variant_boa_index']].drop_duplicates()
     print(case_variant_map.info())
     df_train = pd.merge(df_cases, case_variant_map, on='Case ID').dropna()
-    X = df_train['text_mining'].values
-    y = df_train['variant_boa_index'].values
+    X = df_train['text_mining'].to_numpy(dtype=object)
+    y = df_train['variant_boa_index'].to_numpy()
     if len(np.unique(y)) > 1:
         try:
             ros = RandomOverSampler(random_state=42)
@@ -152,7 +153,7 @@ def train_variant_model(df_log):
             X = X_res.ravel()
             y = y_res
         except:
-            print("Resampling saltato, uso dati originali.")
+            print(f"Resampling skipped, using original data: {e}")
     print("Training in progress...")
 
     skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
@@ -409,7 +410,11 @@ def process_mine(df_input, variant_column_name, variants):
     df_sorted = dataframe.sort_values(by=['Case ID', 'Start Timestamp'])
     debug_file_name = "debug_tracce_finali.xlsx"
     
+    # Patient-level debug export: disabled by default (set EVA_DEBUG_EXPORT=1 to enable).
+    # The file contains event-level data, so never commit it.
     try:
+        if not os.environ.get("EVA_DEBUG_EXPORT"):
+            raise RuntimeError("debug export disabled")
         # Create a copy only for export so we do not alter the original dates
         df_export = df_sorted.copy()
         
@@ -419,6 +424,8 @@ def process_mine(df_input, variant_column_name, variants):
             
         df_export.to_excel(debug_file_name, index=False)
         print(f"💾 Excel debug file saved successfully: {debug_file_name}")
+    except RuntimeError:
+        pass
     except Exception as e:
         print(f"⚠️ ERROR while saving Excel: {e}")
     df_sorted['Next Activity'] = df_sorted.groupby('Case ID')['Activity'].shift(-1)

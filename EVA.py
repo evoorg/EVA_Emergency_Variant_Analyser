@@ -80,20 +80,39 @@ st.markdown(f"""
         opacity: 0.5 !important;
     }}
 
-    /* --- BUTTON: Ocean Mist --- */
-    .stButton>button {{
-        background-color: #573C68 !important; 
-        color: #223244 !important; /* Dark text on aquamarine green */
+    /* --- BUTTON: purple background, cream text --- */
+    .stButton>button, div[data-testid="stFormSubmitButton"]>button {{
+        background-color: #573C68 !important;
+        color: #F4ECD6 !important;
         border-radius: 8px !important;
         font-weight: bold !important;
-        border: none !important;
+        border: 2px solid #573C68 !important;
         transition: 0.3s;
     }}
-    .stButton>button:hover {{
-        background-color: #573C68 !important; /* Hover in new purple */
+    .stButton>button p, div[data-testid="stFormSubmitButton"]>button p {{
         color: #F4ECD6 !important;
     }}
-    
+    .stButton>button:hover, div[data-testid="stFormSubmitButton"]>button:hover {{
+        background-color: #1EAE9E !important; /* Teal on hover */
+        border-color: #1EAE9E !important;
+        color: #223244 !important;
+    }}
+    .stButton>button:hover p, div[data-testid="stFormSubmitButton"]>button:hover p {{
+        color: #223244 !important;
+    }}
+
+    /* --- ALERT BOXES (e.g. filtering level): dark background, readable text --- */
+    div[data-testid="stAlert"], div[data-testid="stAlertContainer"] {{
+        background-color: #1d4a4f !important;
+        border-radius: 8px !important;
+    }}
+    div[data-testid="stAlertContainer"] {{
+        border: 1px solid #1EAE9E !important;
+    }}
+    div[data-testid="stAlert"] p {{
+        color: #F4ECD6 !important;
+    }}
+
     /* DARK TABLE STYLE */
     div[data-testid="stTable"] {{
         background-color: #223244 !important;
@@ -128,7 +147,7 @@ update_threshold = 50 #calculate_update_threshold(df)
 
 # --- HEADER DASHBOARD ---
 st.markdown("<h1 style='text-align: center;'>E.V.A.</h1>", unsafe_allow_html=True)
-st.markdown(f"<p style='text-align: center; color: #F4ECD6 !important; opacity: 0.8;'>Emergency Variant Analyser & Forecaster | Threshold: <b style='color: #1EAE9E;'>{update_threshold}</b></p>", unsafe_allow_html=True)
+st.markdown(f"<p style='text-align: center; color: #F4ECD6 !important; opacity: 0.8;'>Emergency Variant Analyser | Threshold: <b style='color: #1EAE9E;'>{update_threshold}</b></p>", unsafe_allow_html=True)
 
 # --- INPUT SECTION ---
 with st.form("clinical_parameters"):

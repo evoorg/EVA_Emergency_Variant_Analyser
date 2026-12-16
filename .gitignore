@@ -218,3 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# E.V.A. debug export (event-level data, never commit)
+debug_*.xlsx

@@ -25,13 +25,28 @@ Given a patient's free-text anamnesis (in Italian) and triage parameters (severi
 
 ---
 
+## Screenshots
+
+*Screenshots use the bundled synthetic dataset (`log_example.csv`).*
+
+**Frequency Map** — arc weights are case-based transition probabilities with Wilson 95% confidence intervals:
+
+![E.V.A. dashboard, Frequency Map](docs/eva_dashboard_frequency.png)
+
+**Performance Map** — arc weights are median throughput times, colour-coded green → red:
+
+![E.V.A. dashboard, Performance Map](docs/eva_dashboard_performance.png)
+
+---
+
 ## Repository structure
 
 ```
 EVA_Emergency_Variant_Analyser/
 ├── EVA.py               # Streamlit dashboard (presentation layer)
 ├── back_end_eva.py      # Core algorithms: NLP, ML, process mining, graph rendering
-├── log_example.csv      # Example event log (see "Data" below)
+├── log_example.csv      # Synthetic example event log (see "Data" below)
+├── docs/                # Screenshots used in this README
 ├── requirements.txt     # Python dependencies
 ├── CITATION.cff         # Machine-readable citation metadata
 ├── LICENSE              # Apache License 2.0
